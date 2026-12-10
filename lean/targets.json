@@ -24,6 +24,30 @@
           "value": "该猜想询问每个大于 3 的素数是否在这个连分数分母数列中都有唯一的下标。"
         }
       },
+      "review": {
+        "boundary_cases": "For k ≥ 2 put b(k) = k(k−2)/(k−1). The terminal value exceeds b(n). At each inward step b(k+1) is positive and k − (k+1)/b(k+1) = b(k). The update is strictly increasing on positive tails, so backward induction yields t_k > b(k) ≥ 0, including k = 2. The first sequence index is 3. The primes 2 and 3 are excluded by the two explicit premises.",
+        "correspondence": {
+          "conclusion": "For every eligible prime, there exists exactly one admissible natural index whose sequence value equals that prime.",
+          "correspondence": "The increasing list of indices evaluated by a right fold reproduces the printed nesting. The natural index guard and unique-existence binder preserve the integer domain and both parts of occurrence exactly once.",
+          "definitions": "The source fraction unfolds as a backward rational recurrence with terminal value n + 5 and an outer reciprocal. The sequence reads the reduced denominator.",
+          "hypotheses": "The index is an integer of value at least 3. The universally bound prime is natural and different from both 2 and 3.",
+          "reviewer": "site-review-fIK-gkGbP8HhEyj1in7mJkO6NGi74oOjzYzSwxKSbeg",
+          "scope": "This target covers Conjecture 2 in the second COMMENTS entry. Conjecture 1 concerns the possible values of terms and the third COMMENTS conjecture concerns record values.",
+          "source_statement": "OEIS A372763 revision 11, second COMMENTS entry, asks whether all primes except 2 and 3 occur once. NAME and OFFSET fix the sequence."
+        },
+        "dependencies": "The frozen target uses the two listed Mathlib imports and ordinary Lean logic. The solution uses the separate pinned TrureTuring declaration for the negation.",
+        "domains": "The natural index subject to 3 ≤ n represents precisely the source integers at least 3. Tails are rational, and the denominator and prime are natural.",
+        "evidence": {
+          "audit_sha256": "1914fa5874255db54cefc416d8ad0aaba76f36aa904c1455585656552a4901b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "58211a52b8705c10cebc5624b8c230e90afc65b59e4e7bfdb9afbd23a27812c6"
+        },
+        "nonvacuity": "The guard admits n = 3 with denominator 13. The data also list the eligible prime 11 at indices 10 and 21, making uniqueness substantive.",
+        "preparer": "site-publication-802a42701b93b44f4e49328a7ffc4f150f417ee6",
+        "reviewer": "site-review-fIK-gkGbP8HhEyj1in7mJkO6NGi74oOjzYzSwxKSbeg",
+        "source_sha256": "63711252a9b81099fbb9c24adc76f95c147bb47d8a2c454c8a3aa767c9d24417",
+        "target_digest": "f6504700d4d13f2b779f57a18cd87c8b5ddfdc650609559494f5c7f4c80ee598"
+      },
       "source": {
         "authors": [
           "Mohammed Bouras"
@@ -34,7 +58,7 @@
         "revision": "802a42701b93b44f4e49328a7ffc4f150f417ee6",
         "sha256": "63711252a9b81099fbb9c24adc76f95c147bb47d8a2c454c8a3aa767c9d24417"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6504700d4d13f2b779f57a18cd87c8b5ddfdc650609559494f5c7f4c80ee598"
     }
   }
