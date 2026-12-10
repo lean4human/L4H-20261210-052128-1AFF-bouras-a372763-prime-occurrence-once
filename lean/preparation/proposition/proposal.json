@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$",
+      "id": "index-domain",
+      "lean_fragment": "∃! n : ℕ, 3 ≤ n ∧ BourasA372763.a n = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nt_n=n+5,\\qquad t_k=k-\\frac{k+1}{t_{k+1}}\\quad (k=n-1,n-2,\\ldots,2).\n$$",
+      "id": "continued-fraction",
+      "lean_fragment": "def BourasA372763.nested (n : ℕ) (x : ℚ) : ℚ :=\n  (List.range' 2 (n - 2)).foldr (fun (k : ℕ) (t : ℚ) => (k : ℚ) - ((k : ℚ) + 1) / t) x\n\ndef BourasA372763.K (n : ℕ) (x : ℚ) : ℚ :=\n  1 / BourasA372763.nested n x\n\n/-- The reduced denominator for OEIS A372763. The source indices start at 3. -/\ndef BourasA372763.a (n : ℕ) : ℕ :=\n  (BourasA372763.K n ((n : ℚ) + 5)).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the positive denominator of $1/t_2$ in lowest terms.",
+      "id": "reduced-denominator",
+      "lean_fragment": "def BourasA372763.a (n : ℕ) : ℕ :=\n  (BourasA372763.K n ((n : ℚ) + 5)).den",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every prime $p$ distinct from $2$ and $3$",
+      "id": "eligible-primes",
+      "lean_fragment": "∀ p : ℕ, p.Prime → p ≠ 2 → p ≠ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is exactly one integer $n\\ge 3$ such that $a(n)=p$?",
+      "id": "unique-occurrence",
+      "lean_fragment": "∀ p : ℕ, p.Prime → p ≠ 2 → p ≠ 3 → ∃! n : ℕ, 3 ≤ n ∧ BourasA372763.a n = p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-802a42701b93b44f4e49328a7ffc4f150f417ee6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition records the positive uniqueness claim with the original starting index and rational recurrence. It admits a proof or a refutation of that proposition.",
+      "credit": "Mohammed Bouras posed Conjecture 2 in OEIS A372763. The OEIS data and Bouras’s Table 2 record the two occurrences of 11. Antonio Gracia Llorente gives the written multiplicity result, and TrureTuring provides the fixed formal refutation.",
+      "motivation": "Bouras asks whether the reduced denominators of this finite continued fraction give each prime other than 2 and 3 a unique index.",
+      "statement": "For each integer $n\\ge 3$, evaluate the finite continued fraction by working backwards from $t_n$ to $t_2$.\n\n$$\nt_n=n+5,\\qquad t_k=k-\\frac{k+1}{t_{k+1}}\\quad (k=n-1,n-2,\\ldots,2).\n$$\n\nLet $a(n)$ be the positive denominator of $1/t_2$ in lowest terms. Is it true that for every prime $p$ distinct from $2$ and $3$, there is exactly one integer $n\\ge 3$ such that $a(n)=p$?",
+      "title": "Bouras’s Conjecture 2 on unique prime occurrence in OEIS A372763"
+    },
+    "zh": {
+      "contribution": "Lean 命题保留原题从 3 起算的下标和有理数递推，陈述对所有合格素数的存在唯一性，可据此提交证明或否证。",
+      "credit": "Mohammed Bouras 在 OEIS A372763 提出猜想 2。OEIS 数据和 Bouras 论文表 2 记录了 11 的两次出现。Antonio Gracia Llorente 给出书面的出现次数结论，TrureTuring 提供固定提交中的形式化否证。",
+      "motivation": "Bouras 询问有限连分数的正最简分母数列是否为每个不同于 2 和 3 的素数给出唯一的出现下标。",
+      "statement": "对每个整数 $n\\ge 3$，从 $t_n$ 开始逆序递推至 $t_2$，以计算有限连分数。\n\n$$\nt_n=n+5,\\qquad t_k=k-\\frac{k+1}{t_{k+1}}\\quad (k=n-1,n-2,\\ldots,2).\n$$\n\n令 $a(n)$ 为 $1/t_2$ 化成最简分数后的正分母。对每个不同于 $2$ 和 $3$ 的素数 $p$，是否恰有一个整数 $n\\ge 3$ 满足 $a(n)=p$？",
+      "title": "Bouras 关于 OEIS A372763 中素数恰出现一次的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052128-1AFF-bouras-a372763-prime-occurrence-once",
+  "review_scope": {
+    "boundary_cases": "For k ≥ 2 put b(k) = k(k−2)/(k−1). The terminal value exceeds b(n). At each inward step b(k+1) is positive and k − (k+1)/b(k+1) = b(k). The update is strictly increasing on positive tails, so backward induction yields t_k > b(k) ≥ 0, including k = 2. The first sequence index is 3. The primes 2 and 3 are excluded by the two explicit premises.",
+    "correspondence": {
+      "conclusion": "For every eligible prime, there exists exactly one admissible natural index whose sequence value equals that prime.",
+      "correspondence": "The increasing list of indices evaluated by a right fold reproduces the printed nesting. The natural index guard and unique-existence binder preserve the integer domain and both parts of occurrence exactly once.",
+      "definitions": "The source fraction unfolds as a backward rational recurrence with terminal value n + 5 and an outer reciprocal. The sequence reads the reduced denominator.",
+      "hypotheses": "The index is an integer of value at least 3. The universally bound prime is natural and different from both 2 and 3.",
+      "reviewer": "site-review-fIK-gkGbP8HhEyj1in7mJkO6NGi74oOjzYzSwxKSbeg",
+      "scope": "This target covers Conjecture 2 in the second COMMENTS entry. Conjecture 1 concerns the possible values of terms and the third COMMENTS conjecture concerns record values.",
+      "source_statement": "OEIS A372763 revision 11, second COMMENTS entry, asks whether all primes except 2 and 3 occur once. NAME and OFFSET fix the sequence."
+    },
+    "dependencies": "The frozen target uses the two listed Mathlib imports and ordinary Lean logic. The solution uses the separate pinned TrureTuring declaration for the negation.",
+    "domains": "The natural index subject to 3 ≤ n represents precisely the source integers at least 3. Tails are rational, and the denominator and prime are natural.",
+    "nonvacuity": "The guard admits n = 3 with denominator 13. The data also list the eligible prime 11 at indices 10 and 21, making uniqueness substantive.",
+    "preparer": "site-publication-802a42701b93b44f4e49328a7ffc4f150f417ee6",
+    "reviewer": "site-review-fIK-gkGbP8HhEyj1in7mJkO6NGi74oOjzYzSwxKSbeg",
+    "source_sha256": "63711252a9b81099fbb9c24adc76f95c147bb47d8a2c454c8a3aa767c9d24417",
+    "target_digest": "f6504700d4d13f2b779f57a18cd87c8b5ddfdc650609559494f5c7f4c80ee598"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammed Bouras"
+    ],
+    "locator": "A372763, revision #11, the second %C entry, “Conjecture 2: Except for 2 and 3, all primes appear in the sequence once.” The continued fraction is in %N, with worked examples in %e and starting index 3 in %O.",
+    "path": "README.md",
+    "prior_credit": "The OEIS data and Mohammed Bouras’s Table 2 record a(10) = a(21) = 11. Antonio Gracia Llorente explicitly establishes the two occurrences in Theorem 6.4 of Factorial Cancellation in Polynomial Continued Fractions. TrureTuring formalizes the refutation via these two indices in the cited fixed Lean declaration.",
+    "revision": "802a42701b93b44f4e49328a7ffc4f150f417ee6",
+    "sha256": "63711252a9b81099fbb9c24adc76f95c147bb47d8a2c454c8a3aa767c9d24417"
+  },
+  "source_digest": "63711252a9b81099fbb9c24adc76f95c147bb47d8a2c454c8a3aa767c9d24417",
+  "sources": {
+    "README.md": {
+      "sha256": "63711252a9b81099fbb9c24adc76f95c147bb47d8a2c454c8a3aa767c9d24417"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Rat.Defs\nimport Mathlib.Data.Nat.Prime.Defs\n\n/-- Evaluate the nested rational expression from its terminal value. -/\ndef BourasA372763.nested (n : ℕ) (x : ℚ) : ℚ :=\n  (List.range' 2 (n - 2)).foldr (fun (k : ℕ) (t : ℚ) => (k : ℚ) - ((k : ℚ) + 1) / t) x\n\ndef BourasA372763.K (n : ℕ) (x : ℚ) : ℚ :=\n  1 / BourasA372763.nested n x\n\n/-- The reduced denominator for OEIS A372763. The source indices start at 3. -/\ndef BourasA372763.a (n : ℕ) : ℕ :=\n  (BourasA372763.K n ((n : ℚ) + 5)).den\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, p.Prime → p ≠ 2 → p ≠ 3 → ∃! n : ℕ, 3 ≤ n ∧ BourasA372763.a n = p\n",
+    "state": "preparing",
+    "target_digest": "f6504700d4d13f2b779f57a18cd87c8b5ddfdc650609559494f5c7f4c80ee598"
+  },
+  "target_id": "proposition"
+}

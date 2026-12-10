@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS OFFSET is 3,1. At the first index n = 3 the fold contains just k = 2 and the reciprocal is 8/13.",
+      "clause": "index-domain",
+      "conclusion": "Each admissible occurrence and every index compared to it for uniqueness must lie in the sequence starting at 3.",
+      "definitions": "The index selects the continued fraction and its reduced denominator through BourasA372763.a.",
+      "dependencies": "The index and its bound use natural numbers, order and conjunction, with the value supplied by the rational definition.",
+      "hypotheses": "The lower bound 3 occurs inside the same predicate that requires equality to the selected prime.",
+      "nonvacuity": "The first worked example assigns denominator 13 to n = 3, so the guard admits an actual sequence index.",
+      "quantifiers": "Each source integer n at least 3 corresponds to exactly one natural index satisfying 3 ≤ n.",
+      "scope_and_credit": "The index boundary comes from Bouras’s OEIS entry, particularly OFFSET and the example at 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k ≥ 2 put b(k) = k(k−2)/(k−1). The terminal value exceeds b(n). At each inward step b(k+1) is positive and k − (k+1)/b(k+1) = b(k). The update is strictly increasing on positive tails, so backward induction yields t_k > b(k) ≥ 0, including k = 2.",
+      "clause": "continued-fraction",
+      "conclusion": "Each update subtracts (k + 1)/t_{k+1} from k. The fold yields t_2, and K then takes its reciprocal.",
+      "definitions": "The increasing list starts at 2 and has n − 2 entries. The right fold starts the update from the terminal value n + 5.",
+      "dependencies": "The formulation uses a finite natural list, a right fold, natural coercions to rationals and exact rational division.",
+      "hypotheses": "For each admissible n, the natural subtraction n − 2 gives the specified number of updates. The tail operations take place in ℚ.",
+      "nonvacuity": "At n = 3 the single update uses k = 2 and terminal value 8. The reciprocal is the printed source value 8/13.",
+      "quantifiers": "For each n at least 3 the terminal t_n is fixed, and the recurrence concerns k from n − 1 down through 2.",
+      "scope_and_credit": "The recurrence expands Bouras’s continued fraction in NAME and agrees with the explicitly written small worked examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the denominator is 13 from 8/13. At every allowed index all tails are positive, including the final reciprocal divisor.",
+      "clause": "reduced-denominator",
+      "conclusion": "The object compared with p is the positive reduced denominator of the whole reciprocal for the given index.",
+      "definitions": "K divides 1 by the final tail. The definition of a specializes the terminal to n + 5 and reads Rat.den.",
+      "dependencies": "Mathlib rational arithmetic and its normalized denominator supply the exact denominator convention used here.",
+      "hypotheses": "The lowest-terms convention makes the denominator positive. The continued fraction uses the rational number field.",
+      "nonvacuity": "The worked examples give rational values 8/13 and 23/19 and hence admissible denominators 13 and 19.",
+      "quantifiers": "Every admissible n yields one rational reciprocal and one natural number a(n) from its canonical denominator.",
+      "scope_and_credit": "Bouras’s NAME identifies the sequence as denominators, and the worked examples read them from reduced fractions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premises fail for 2 and 3. Among natural primes satisfying them, the smallest eligible prime is 5.",
+      "clause": "eligible-primes",
+      "conclusion": "Every eligible prime is required to occur at exactly one admissible index of the same sequence.",
+      "definitions": "Nat.Prime gives ordinary primality on naturals, with explicit predicates p ≠ 2 and p ≠ 3.",
+      "dependencies": "The natural prime predicate comes from Mathlib.Data.Nat.Prime.Defs. The exclusions use ordinary natural inequality.",
+      "hypotheses": "Primality and the two exclusions occur as premises of an implication chain for each universally bound p.",
+      "nonvacuity": "The prime 5 satisfies both exclusions and is a source example at n = 5, so the input prime domain is inhabited.",
+      "quantifiers": "The unique-existence assertion is required for every natural p satisfying primality and both exclusions.",
+      "scope_and_credit": "The prime domain and both exceptions come directly from Bouras’s second COMMENTS conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices below 3 cannot satisfy the occurrence predicate. Distinct admissible indices giving one eligible prime violate uniqueness.",
+      "clause": "unique-occurrence",
+      "conclusion": "The target asserts existence of an admissible occurrence and equality of any two admissible indices giving the same prime.",
+      "definitions": "ExistsUnique applies to the predicate 3 ≤ n together with equality of the reduced denominator a(n) to p.",
+      "dependencies": "The unique-existence binder is Lean logic. Its predicate uses natural order and the rational denominator sequence.",
+      "hypotheses": "The prime conditions are set before choosing n. Every candidate index is tested against both the index guard and equality.",
+      "nonvacuity": "The OEIS data give actual admissible occurrences. The values 11 at 10 and 21 exercise the uniqueness obligation.",
+      "quantifiers": "The quantifier over eligible primes precedes a unique existential natural index for each such prime.",
+      "scope_and_credit": "Bouras posed the conjecture and the OEIS data record the repeated value. Gracia Llorente gives the written multiplicity result. The fixed TrureTuring declaration supplies the formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "58211a52b8705c10cebc5624b8c230e90afc65b59e4e7bfdb9afbd23a27812c6",
+  "repository": "lean4human/L4H-20261210-052128-1AFF-bouras-a372763-prime-occurrence-once",
+  "reviewer_operation": "site-review-fIK-gkGbP8HhEyj1in7mJkO6NGi74oOjzYzSwxKSbeg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for the inclusive starting index, the finite rational recurrence and reciprocal, the positive reduced denominator, both prime exclusions, and the existence and uniqueness of an occurrence. They align the frozen statement and assumptions with OEIS A372763 revision 11, including NAME, OFFSET, worked examples and the second COMMENTS conjecture. The source integers at least 3 correspond bijectively to the admissible natural indices. The first and third COMMENTS entries have separate source coordinates.",
+  "source_digest": "63711252a9b81099fbb9c24adc76f95c147bb47d8a2c454c8a3aa767c9d24417",
+  "target_id": "proposition"
+}
